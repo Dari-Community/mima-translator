@@ -106,7 +106,7 @@ a { color: inherit; }
 /* ---------- header: one line ---------- */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 980px; margin: 0 auto; padding: 14px 18px; padding-right: 76px; }
 [dir=rtl] .top { padding-right: 76px; padding-left: 18px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
 .logo { width: 38px; height: 38px; flex: none; display: block; }
 .brand-name { font: 700 1.2rem/1 Poppins, sans-serif; letter-spacing: -.02em; white-space: nowrap; direction: ltr; }
 .brand-name span { font-weight: 400; color: var(--ink-2); }
@@ -128,6 +128,13 @@ a { color: inherit; }
   .brand-name { font-size: 1.04rem; }
   .dl { padding: 0 11px; height: 36px; font-size: .84rem; }
   .ui-pick { height: 36px; padding-inline: 8px 4px; }
+}
+@media (max-width: 600px) {
+  .top { padding: 12px 66px 12px 14px; gap: 6px; }
+  [dir=rtl] .top { padding: 12px 66px 12px 14px; }
+  .dl { width: 38px; padding: 0; justify-content: center; position: relative; }
+  .dl span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .brand-name { font-size: 1.08rem; }
 }
 @media (max-width: 360px) { .brand-name span { display: none; } }
 
