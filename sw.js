@@ -1,5 +1,5 @@
 // MiMa Translator service worker: the app opens without internet.
-const CACHE = 'mima-v1';
+const CACHE = 'mima-v2';
 const SHELL = ['/', '/fa/', '/ps/', '/style.css?v=1', '/app.js?v=1', '/fields.js?v=1', '/icons.js?v=1',
   '/assets/vazirmatn.woff2', '/assets/newsreader.woff2', '/assets/plexmono.woff2', '/assets/dari-community.png',
   '/icons/icon-192.png', '/icons/icon-512.png', '/favicon.ico', '/manifest.webmanifest'];

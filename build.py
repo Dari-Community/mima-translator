@@ -14,7 +14,7 @@ PAGES = {
     lead='Type or paste in any of the three languages. MiMa finds the language by itself and gives you the other two, tuned to your profession.',
     about_h='Why MiMa is different',
     about=[
-      'Most translators turn every word into a native word, even when nobody talks that way. Say “I will write the script” to an Afghan developer and they say «من اسکریپت را می‌نویسم», not «من متن را می‌نویسم». MiMa knows the difference.',
+      'Most translators turn every word into a native word, even when nobody talks that way. Say “I will write the script” to an Afghan developer and they say ⁧«من اسکریپت را می‌نویسم»⁩, not ⁧«من متن را می‌نویسم»⁩. MiMa knows the difference.',
       'Pick your field once: software and IT, medicine, engineering, law, business, education, Islamic studies, media, agriculture, NGO work, design or science. MiMa keeps the terms your field keeps and translates the rest naturally, and still shows a fully translated line underneath.',
       'One word on its own opens a dictionary entry with its real meanings, its part of speech, how your field says it, and an example.'
     ],
