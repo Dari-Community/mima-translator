@@ -15,7 +15,7 @@
     en: {
       langName: { en: 'English', fa: 'Dari', ps: 'Pashto' },
       pickTitle: 'What do you do?',
-      pickLead: 'MiMa keeps the words your field really uses. You can change this any time.', start: 'Start translating',
+      pickLead: 'MiMa keeps the words your field really uses. You can change this any time.', start: 'Continue',
       field: 'Field', change: 'Change',
       placeholder: 'Type or paste in English, Dari or Pashto…',
       detected: 'detected', auto: 'Detect automatically', typing: 'Start typing',
@@ -26,13 +26,22 @@
       recent: 'Recent', clearRecent: 'Clear history', noRecent: 'Your recent translations will show up here.',
       offline: 'You are offline. Translation needs a connection for now; an offline version is on the way.',
       busy: 'The translator is busy right now. Try again in a moment.', tooLong: 'That is too long. Keep it under 12,000 characters.',
-      install: 'Install', keepTitle: 'Words to keep', keepHint: 'Terms MiMa should never translate, separated by commas.', save: 'Save', close: 'Close',
+      pull: 'Pull for light', pullDark: 'Pull for dark', themeLabel: 'Switch dark or light mode',
+      youAre: 'You are translating as', choose: 'Choose your field', changeField: 'Change field',
+      dcProject: 'MiMa Translator is a Dari Community project.',
+      install: 'Download', installTitle: 'Add MiMa to your home screen', installOffline: 'Once added, MiMa opens like an app, even without internet.', installed: 'MiMa is installed',
+      bannerText: 'Add MiMa Translator to your home screen.', bannerBtn: 'Add', later: 'Later', shareHere: 'Share button',
+      profileBtn: 'Download home screen profile', profileHint: 'Another way (no Share menu): download a small profile, then open Settings, tap “Profile Downloaded” and Install. The icon is added to your home screen. It only adds a shortcut and changes no settings.',
+      stepsIOS: ['In Safari, tap the Share button (the square with an arrow pointing up).', 'Choose “Add to Home Screen”.', 'Tap “Add” at the top.'],
+      stepsIOSOther: ['Open this page in Safari; on iPhone only Safari can add it.', 'Tap Share and choose “Add to Home Screen”.'],
+      stepsOther: ['Open the browser menu (⋮).', 'Choose “Install app” or “Add to Home screen”.'],
+      keepTitle: 'Words to keep', keepHint: 'Terms MiMa should never translate, separated by commas.', save: 'Save', close: 'Close',
       chars: '{n} characters', by: 'by'
     },
     fa: {
       langName: { en: 'انگلیسی', fa: 'دری', ps: 'پشتو' },
       pickTitle: 'شما در کدام رشته کار می‌کنید؟',
-      pickLead: 'میما کلمه‌هایی را که اهل رشتهٔ شما به کار می‌برند نگه می‌دارد. هر وقت خواستید تغییرش دهید.', start: 'شروع ترجمه',
+      pickLead: 'میما کلمه‌هایی را که اهل رشتهٔ شما به کار می‌برند نگه می‌دارد. هر وقت خواستید تغییرش دهید.', start: 'ادامه',
       field: 'رشته', change: 'تغییر',
       placeholder: 'به انگلیسی، دری یا پشتو بنویسید یا پیست کنید…',
       detected: 'تشخیص داده شد', auto: 'تشخیص خودکار', typing: 'شروع به نوشتن کنید',
@@ -43,13 +52,22 @@
       recent: 'ترجمه‌های اخیر', clearRecent: 'پاک کردن تاریخچه', noRecent: 'ترجمه‌های اخیر شما این‌جا نمایش داده می‌شود.',
       offline: 'شما آفلاین هستید. فعلاً ترجمه به انترنت نیاز دارد؛ نسخهٔ آفلاین در راه است.',
       busy: 'مترجم فعلاً مصروف است. لحظه‌ای بعد دوباره امتحان کنید.', tooLong: 'متن خیلی طولانی است. کمتر از ۱۲٬۰۰۰ حرف باشد.',
-      install: 'نصب', keepTitle: 'کلمه‌هایی که ترجمه نشوند', keepHint: 'اصطلاحاتی که میما هرگز ترجمه نکند، با کامه جدا کنید.', save: 'ذخیره', close: 'بستن',
+      pull: 'بکشید: روشن', pullDark: 'بکشید: تاریک', themeLabel: 'تغییر حالت تاریک و روشن',
+      youAre: 'شما ترجمه می‌کنید به عنوان', choose: 'رشتهٔ خود را انتخاب کنید', changeField: 'تغییر رشته',
+      dcProject: 'مترجم میما یک پروژهٔ دري کمیونټي است.',
+      install: 'دانلود', installTitle: 'میما را به صفحهٔ اصلی اضافه کنید', installOffline: 'بعد از اضافه کردن، میما مثل یک اپ باز می‌شود، حتی بدون انترنت.', installed: 'میما نصب شد',
+      bannerText: 'مترجم میما را به صفحهٔ اصلی موبایل خود اضافه کنید.', bannerBtn: 'اضافه کن', later: 'بعداً', shareHere: 'دکمهٔ اشتراک‌گذاری',
+      profileBtn: 'دانلود پروفایل صفحهٔ اصلی', profileHint: 'راه دوم (بدون منوی اشتراک‌گذاری): یک پروفایل کوچک دانلود کنید، بعد در Settings روی «Profile Downloaded» بزنید و Install کنید. آیکن خودش به صفحهٔ اصلی اضافه می‌شود. این پروفایل فقط یک میان‌بر می‌سازد و هیچ تنظیمی را تغییر نمی‌دهد.',
+      stepsIOS: ['در سفاری، دکمهٔ «اشتراک‌گذاری» (مربع با تیر رو به بالا) را بزنید.', 'گزینهٔ «Add to Home Screen» را انتخاب کنید.', 'در بالا «Add» را بزنید.'],
+      stepsIOSOther: ['این صفحه را در سفاری باز کنید؛ در آیفون فقط سفاری می‌تواند آن را اضافه کند.', 'دکمهٔ «اشتراک‌گذاری» را بزنید و «Add to Home Screen» را انتخاب کنید.'],
+      stepsOther: ['منوی مرورگر (⋮) را باز کنید.', 'گزینهٔ «Install app» یا «Add to Home screen» را انتخاب کنید.'],
+      keepTitle: 'کلمه‌هایی که ترجمه نشوند', keepHint: 'اصطلاحاتی که میما هرگز ترجمه نکند، با کامه جدا کنید.', save: 'ذخیره', close: 'بستن',
       chars: '{n} حرف', by: 'از'
     },
     ps: {
       langName: { en: 'انګلیسي', fa: 'دري', ps: 'پښتو' },
       pickTitle: 'تاسو په کوم مسلک کې کار کوئ؟',
-      pickLead: 'میما هغه کلمې ساتي چې ستاسو د مسلک خلک یې کاروي. هر وخت یې بدلولی شئ.', start: 'ژباړه پیل کړئ',
+      pickLead: 'میما هغه کلمې ساتي چې ستاسو د مسلک خلک یې کاروي. هر وخت یې بدلولی شئ.', start: 'دوام',
       field: 'مسلک', change: 'بدلول',
       placeholder: 'په انګلیسي، دري یا پښتو ولیکئ یا یې پیسټ کړئ…',
       detected: 'وپېژندل شوه', auto: 'په خپله پېژندنه', typing: 'لیکل پیل کړئ',
@@ -60,7 +78,16 @@
       recent: 'وروستۍ ژباړې', clearRecent: 'تاریخچه پاکول', noRecent: 'ستاسو وروستۍ ژباړې به دلته ښکاره شي.',
       offline: 'تاسو آفلاین یاست. اوس مهال ژباړې ته انټرنېټ پکار دی؛ آفلاین نسخه په لاره ده.',
       busy: 'ژباړونکی اوس بوخت دی. یوه شېبه وروسته بیا هڅه وکړئ.', tooLong: 'متن ډېر اوږد دی. له ۱۲٬۰۰۰ تورو کم یې کړئ.',
-      install: 'نصبول', keepTitle: 'هغه کلمې چې ونه ژباړل شي', keepHint: 'هغه اصطلاحګانې چې میما یې هېڅکله ونه ژباړي، په کامې یې جلا کړئ.', save: 'ساتل', close: 'بندول',
+      pull: 'کش یې کړئ: رڼا', pullDark: 'کش یې کړئ: تیاره', themeLabel: 'د تیاره او رڼا حالت بدلول',
+      youAre: 'تاسو ژباړه کوئ د دې مسلک له مخې', choose: 'خپل مسلک وټاکئ', changeField: 'مسلک بدلول',
+      dcProject: 'میما ژباړونکی د دري کمیونټي یوه پروژه ده.',
+      install: 'ډاونلوډ', installTitle: 'میما خپلې کور پاڼې ته ورزیات کړئ', installOffline: 'له ورزیاتولو وروسته، میما د اپ په څېر پرانیستل کېږي، حتی پرته له انټرنېټه.', installed: 'میما نصب شو',
+      bannerText: 'میما ژباړونکی د خپل موبایل کور پاڼې ته ورزیات کړئ.', bannerBtn: 'ورزیات یې کړه', later: 'وروسته', shareHere: 'د Share تڼۍ',
+      profileBtn: 'د کور پاڼې پروفایل ډاونلوډ', profileHint: 'دویمه لاره (پرته له Share مینو): یو کوچنی پروفایل ډاونلوډ کړئ، بیا په Settings کې «Profile Downloaded» کېکاږئ او Install یې کړئ. آیکن پخپله کور پاڼې ته ورزیاتېږي. دا پروفایل یوازې یو شارټ‌کټ جوړوي او هیڅ تنظیم نه بدلوي.',
+      stepsIOS: ['په سفاري کې د «Share» تڼۍ (مربع د پورته غشي سره) کېکاږئ.', '«Add to Home Screen» وټاکئ.', 'په سر کې «Add» کېکاږئ.'],
+      stepsIOSOther: ['دا پاڼه په سفاري کې پرانیزئ؛ په آیفون کې یوازې سفاري کولی شي ورزیاته یې کړي.', 'د «Share» تڼۍ کېکاږئ او «Add to Home Screen» وټاکئ.'],
+      stepsOther: ['د براوزر مینو (⋮) پرانیزئ.', '«Install app» یا «Add to Home screen» وټاکئ.'],
+      keepTitle: 'هغه کلمې چې ونه ژباړل شي', keepHint: 'هغه اصطلاحګانې چې میما یې هېڅکله ونه ژباړي، په کامې یې جلا کړئ.', save: 'ساتل', close: 'بندول',
       chars: '{n} توري', by: 'د'
     }
   };
@@ -108,7 +135,7 @@
   /* ---------- elements ---------- */
   const el = {
     src: $('#src'), meta: $('#src-meta'), lang: $('#src-lang'), count: $('#src-count'),
-    go: $('#go'), out: $('#out'), fieldSel: $('#field-sel'),
+    go: $('#go'), out: $('#out'),
     picker: $('#picker'), pickSel: $('#pick-sel'), recentList: $('#recent-list'), offline: $('#offline'),
     keepDlg: $('#keep'), keepArea: $('#keep-area')
   };
@@ -128,30 +155,35 @@
     location.href = o.dataset.href + (v && v.length < 1500 ? '?q=' + encodeURIComponent(v) : '');
   });
 
-  /* ---------- profession: dropdowns ---------- */
+  /* ---------- profession: popup with a dropdown ---------- */
   function fillSel(sel) {
     sel.innerHTML = '';
     FIELDS.forEach(f => { const o = document.createElement('option'); o.value = f.id; o.textContent = f.n[ui]; sel.appendChild(o); });
   }
+  function paintChip() { const f = field(); $('#field-ico').innerHTML = icon(f.id); $('#field-name').textContent = f.n[ui]; }
   function setField(id, go) {
-    fieldId = id; store.set('field', id);
-    el.fieldSel.value = id; $('#field-ico').innerHTML = icon(id);
-    if (go && el.src.value.trim()) run();
+    const changed = id !== fieldId;
+    fieldId = id; store.set('field', id); paintChip();
+    if (go && changed && el.src.value.trim()) run();
   }
   function showPickDesc() {
     const f = FIELDS.find(x => x.id === el.pickSel.value) || FIELDS[0];
-    $('#pick-desc').textContent = f.d[ui]; $('#pick-ico').innerHTML = icon(f.id);
+    $('#pick-name').textContent = f.n[ui]; $('#pick-desc').textContent = f.d[ui]; $('#pick-ico').innerHTML = icon(f.id);
   }
   function renderPicker() {
-    fillSel(el.fieldSel); fillSel(el.pickSel);
-    el.fieldSel.value = field().id; el.pickSel.value = fieldId || 'general';
-    $('#field-ico').innerHTML = icon(field().id); showPickDesc();
+    fillSel(el.pickSel); el.pickSel.value = field().id;
+    $('#pick-kicker').textContent = fieldId ? t('youAre') : t('choose');
+    showPickDesc(); paintChip();
   }
-  el.fieldSel.addEventListener('change', () => setField(el.fieldSel.value, true));
   el.pickSel.addEventListener('change', showPickDesc);
-  el.picker.addEventListener('close', () => { setField(el.pickSel.value, true); });
-  el.picker.addEventListener('cancel', e => e.preventDefault());
-  function openPicker() { if (el.picker.showModal) el.picker.showModal(); else el.picker.setAttribute('open', ''); }
+  el.picker.addEventListener('close', () => setField(el.pickSel.value, true));
+  el.picker.addEventListener('click', e => { if (e.target === el.picker) el.picker.close(); });   // tap outside = keep
+  function openPicker() {
+    renderPicker();
+    if (el.picker.open) return;
+    if (el.picker.showModal) el.picker.showModal(); else el.picker.setAttribute('open', '');
+  }
+  $('#field-btn').addEventListener('click', openPicker);
 
   /* ---------- source box ---------- */
   function source() { return override || detect(el.src.value); }
@@ -283,11 +315,11 @@
   /* ---------- share as image ---------- */
   async function shareImage(b) {
     const r = lastResult; if (!r) return;
-    try { await document.fonts.ready; await Promise.all(['400 20px "Alegreya Sans"', '700 20px Alegreya', '400 20px "Noto Naskh"'].map(f => document.fonts.load(f, 'aاب'))); } catch {}
+    try { await document.fonts.ready; await Promise.all(['400 20px Poppins', '600 20px Poppins', '700 20px Poppins', '700 20px Titr'].map(f => document.fonts.load(f, 'aاب'))); } catch {}
     const W = 1080, P = 80, IW = W - P * 2, S = 2;
-    const C = { paper: '#f6f4ef', card: '#ffffff', ink: '#1d2430', ink2: '#58606b', ink3: '#8a909a', rule: '#e2dfd7', acc: '#2c4a96', sf: '#d39a2c' };
-    const fam = l => RTL[l] ? '"Noto Naskh", Tahoma, serif' : '"Alegreya Sans", sans-serif';
-    const mono = '"Alegreya Sans", sans-serif';
+    const C = { paper: '#f3ece0', card: '#fffbf4', ink: '#141c2f', ink2: '#4a5164', ink3: '#8b8d96', rule: '#ddd2bf', acc: '#1d7b82', sf: '#e2a72e', pom: '#b23a3a' };
+    const fam = l => RTL[l] ? 'Titr, Tahoma, sans-serif' : 'Poppins, sans-serif';
+    const mono = 'Poppins, sans-serif';
     const m = document.createElement('canvas').getContext('2d');
     const wrap = (txt, font, rtl) => {
       m.font = font; m.direction = rtl ? 'rtl' : 'ltr';
@@ -327,15 +359,20 @@
     c.fillStyle = C.paper; c.fillRect(0, 0, W, H);
     // header
     let y = P;
-    c.fillStyle = C.acc; c.beginPath(); (c.roundRect ? c.roundRect(P, y, 44, 44, 12) : c.rect(P, y, 44, 44)); c.fill();
-    c.strokeStyle = '#fff'; c.lineWidth = 3.5; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath();
-    c.moveTo(P + 11, y + 31); c.lineTo(P + 11, y + 14); c.lineTo(P + 22, y + 25); c.lineTo(P + 33, y + 14); c.lineTo(P + 33, y + 31); c.stroke();
-    c.fillStyle = C.sf; c.beginPath(); c.arc(P + 22, y + 35, 2.6, 0, 7); c.fill();
-    c.fillStyle = C.ink; c.font = '700 34px Alegreya, serif'; c.textBaseline = 'middle'; c.direction = 'ltr'; c.textAlign = 'left';
-    c.fillText('MiMa', P + 60, y + 22);
+    { // MiMa logo: midnight tile, gold eight-point star, double M
+      const k = 48 / 64, X = v => P + v * k, Y = v => y + v * k;
+      c.fillStyle = C.ink; c.beginPath(); (c.roundRect ? c.roundRect(P, y, 48, 48, 12) : c.rect(P, y, 48, 48)); c.fill();
+      c.fillStyle = C.sf; c.beginPath();
+      for (let i = 0; i < 16; i++) { const a = (-90 + i * 22.5) * Math.PI / 180, rr = i % 2 ? 20.5 : 26; const px = X(32 + rr * Math.cos(a)), py = Y(32 + rr * Math.sin(a)); i ? c.lineTo(px, py) : c.moveTo(px, py); }
+      c.closePath(); c.fill();
+      c.strokeStyle = C.ink; c.lineWidth = 4.4 * k; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath();
+      [[19.5, 40], [19.5, 25.5], [26.7, 34.1], [32, 27.7], [37.3, 34.1], [44.5, 25.5], [44.5, 40]].forEach(([px, py], i) => i ? c.lineTo(X(px), Y(py)) : c.moveTo(X(px), Y(py))); c.stroke();
+    }
+    c.fillStyle = C.ink; c.font = '700 34px Poppins, sans-serif'; c.textBaseline = 'middle'; c.direction = 'ltr'; c.textAlign = 'left';
+    c.fillText('MiMa', P + 64, y + 25);
     const mw = c.measureText('MiMa ').width;
-    c.font = `400 30px "Alegreya Sans", sans-serif`; c.fillStyle = C.ink2; c.fillText('Translator', P + 60 + mw, y + 23);
-    c.font = `500 24px ${RTL[ui] ? '"Noto Naskh", serif' : '"Alegreya Sans", sans-serif'}`; c.fillStyle = C.ink2; c.textAlign = 'right';
+    c.font = '400 30px Poppins, sans-serif'; c.fillStyle = C.ink2; c.fillText('Translator', P + 64 + mw, y + 26);
+    c.font = `600 24px ${RTL[ui] ? 'Titr, sans-serif' : 'Poppins, sans-serif'}`; c.fillStyle = C.ink2; c.textAlign = 'right';
     c.fillText(fName, W - P, y + 22);
     y += 68; c.fillStyle = C.rule; c.fillRect(P, y, IW, 2); y += 40;
     const line = (txt, font, color, rtl, yy, x0 = P + 20, x1 = W - P - 20) => {
@@ -347,12 +384,12 @@
       const h = bh(bl);
       if (!bl.src) { c.fillStyle = C.card; c.strokeStyle = C.rule; c.lineWidth = 1.5; c.beginPath(); (c.roundRect ? c.roundRect(P, y, IW, h, 14) : c.rect(P, y, IW, h)); c.fill(); c.stroke(); }
       c.textBaseline = 'middle';
-      line(bl.label, `700 22px ${RTL[ui] ? '"Noto Naskh", serif' : mono}`, bl.src ? C.ink3 : C.acc, RTL[ui], y + 38);
+      line(bl.label, `700 22px ${RTL[ui] ? 'Titr, sans-serif' : mono}`, bl.src ? C.ink3 : C.acc, RTL[ui], y + 38);
       let yy = y + 80 + bl.lh / 2 - 6;
       for (const ln of bl.lines) { line(ln, bl.font, bl.col, rtl, yy); yy += bl.lh; }
       if (bl.plain) {
         yy += 4 - bl.lh / 2; c.strokeStyle = C.rule; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(P + 20, yy); c.lineTo(W - P - 20, yy); c.stroke(); c.setLineDash([]);
-        yy += 28; line(t('plain'), `500 19px ${RTL[ui] ? '"Noto Naskh", serif' : mono}`, C.ink3, RTL[ui], yy); yy += 14 + bl.plh / 2;
+        yy += 28; line(t('plain'), `500 19px ${RTL[ui] ? 'Titr, sans-serif' : mono}`, C.ink3, RTL[ui], yy); yy += 14 + bl.plh / 2;
         for (const ln of bl.plain) { line(ln, bl.pfont, C.ink2, rtl, yy); yy += bl.plh; }
       }
       y += h + 24;
@@ -360,7 +397,7 @@
     y += 20; c.fillStyle = C.rule; c.fillRect(P, y, IW, 1.5); y += 40;
     c.direction = 'ltr'; c.textAlign = 'left'; c.font = `500 22px ${mono}`; c.fillStyle = C.ink3;
     c.fillText(location.host || 'mima-translator.vercel.app', P, y);
-    c.textAlign = 'right'; c.font = '500 22px "Alegreya Sans", sans-serif'; c.fillText('Dari Community', W - P, y);
+    c.textAlign = 'right'; c.font = '600 22px Poppins, sans-serif'; c.fillStyle = C.ink; c.fillText('Dari Community', W - P, y);
     const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
     if (!blob) return;
     const name = 'mima-translation-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.png';
@@ -435,15 +472,120 @@
   /* ---------- offline + install ---------- */
   const net = () => { el.offline.hidden = navigator.onLine; };
   addEventListener('online', net); addEventListener('offline', net); net();
+  // Android / Chrome / Edge: one tap opens the system install prompt.
+  // iPhone / iPad: Apple gives websites no install API, so we guide to Share → Add to Home Screen.
+  const BANNER_KEY = 'banner';
   let deferred = null; const inst = $('#install');
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; inst.hidden = false; });
-  inst.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; inst.hidden = true; });
+  const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isIPad = () => /ipad/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isIOSSafari = () => isIOS() && !/crios|fxios|edgios|opios|gsa\/|fban|fbav|instagram/i.test(navigator.userAgent);
+  function showSheet() {
+    const ol = $('#install-steps'); ol.textContent = '';
+    t(isIOS() ? (isIOSSafari() ? 'stepsIOS' : 'stepsIOSOther') : 'stepsOther').forEach(x => { const li = document.createElement('li'); li.textContent = x; ol.append(li); });
+    $('#install-sheet').hidden = false; $('#sheet-close').focus();
+    if (isIOSSafari()) { const ar = $('#share-arrow'); $('span', ar).textContent = t('shareHere'); ar.classList.toggle('top', isIPad()); ar.hidden = false; }
+    $('#profile-opt').hidden = !isIOS();
+  }
+  function hideSheet() { $('#install-sheet').hidden = true; $('#share-arrow').hidden = true; }
+  function showBanner() {
+    if (isStandalone() || el.picker.open) return;
+    if (Date.now() < store.get(BANNER_KEY, 0)) return;
+    $('#install-banner').hidden = false;
+  }
+  function hideBanner(snooze) { $('#install-banner').hidden = true; if (snooze) store.set(BANNER_KEY, Date.now() + 3 * 864e5); }
+  async function install() {
+    hideBanner(false);
+    if (deferred) { const p = deferred; deferred = null; p.prompt(); try { await p.userChoice; } catch {} return; }
+    showSheet();
+  }
+  if (!isStandalone()) inst.hidden = false;
+  inst.addEventListener('click', install);
+  $('#banner-install').addEventListener('click', install);
+  $('#banner-later').addEventListener('click', () => hideBanner(true));
+  $('#profile-btn').addEventListener('click', downloadProfile);
+  $('#sheet-close').addEventListener('click', () => { hideSheet(); inst.focus(); });
+  $('#install-sheet').addEventListener('click', e => { if (e.target.id === 'install-sheet') hideSheet(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') hideSheet(); });
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; inst.hidden = false; setTimeout(showBanner, 6000); });
+  addEventListener('appinstalled', () => { deferred = null; inst.hidden = true; hideBanner(false); });
+  if (isIOS() && !isStandalone()) setTimeout(showBanner, 8000);
+  // iOS Web Clip profile: adds the icon without the Share menu.
+  async function downloadProfile() {
+    const x = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const url = new URL(document.documentElement.dataset.ui === 'en' ? '/' : '/' + ui + '/', location.href).href;
+    let ic = '';
+    try { const b = new Uint8Array(await (await fetch('/icons/apple-touch-icon.png')).arrayBuffer()); let bin = ''; b.forEach(c => { bin += String.fromCharCode(c); }); ic = btoa(bin); } catch {}
+    const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).toUpperCase();
+    const label = 'MiMa';
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>PayloadContent</key><array><dict>
+<key>FullScreen</key><true/>
+${ic ? `<key>Icon</key><data>${ic}</data>` : ''}
+<key>IsRemovable</key><true/>
+<key>Label</key><string>${label}</string>
+<key>PayloadDisplayName</key><string>MiMa Translator</string>
+<key>PayloadIdentifier</key><string>org.daricommunity.mima.webclip</string>
+<key>PayloadType</key><string>com.apple.webClip.managed</string>
+<key>PayloadUUID</key><string>${uuid()}</string>
+<key>PayloadVersion</key><integer>1</integer>
+<key>Precomposed</key><true/>
+<key>URL</key><string>${x(url)}</string>
+</dict></array>
+<key>PayloadDescription</key><string>Adds the MiMa Translator icon to your Home Screen. It only adds a shortcut; it changes no settings.</string>
+<key>PayloadDisplayName</key><string>MiMa Translator — Dari Community</string>
+<key>PayloadIdentifier</key><string>org.daricommunity.mima</string>
+<key>PayloadOrganization</key><string>Dari Community</string>
+<key>PayloadRemovalDisallowed</key><false/>
+<key>PayloadType</key><string>Configuration</string>
+<key>PayloadUUID</key><string>${uuid()}</string>
+<key>PayloadVersion</key><integer>1</integer>
+</dict></plist>`;
+    location.href = URL.createObjectURL(new Blob([xml], { type: 'application/x-apple-aspen-config' }));
+  }
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+
+
+  /* ---------- pull-cord light switch ---------- */
+  (() => {
+    const cord = $('#cord'), knob = $('#cord-knob'), line = $('#cord-line'), hint = $('#cord-hint'), root = document.documentElement;
+    const base = cord.offsetHeight;
+    const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const label = () => { hint.textContent = isDark() ? t('pull') : t('pullDark'); knob.setAttribute('aria-label', t('themeLabel')); };
+    const metaTheme = () => $$('meta[name=theme-color]').forEach(m => { m.media = ''; m.content = isDark() ? '#151a26' : '#f3ece0'; });
+    let ac;
+    const click = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = 1800; g.gain.setValueAtTime(.06, ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + .05); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .06); } catch {} };
+    function toggle() {
+      root.classList.add('flip');
+      root.dataset.theme = isDark() ? 'light' : 'dark'; store.set('theme', root.dataset.theme);
+      metaTheme(); label(); click(); if (navigator.vibrate) navigator.vibrate(12);
+      setTimeout(() => root.classList.remove('flip'), 500);
+    }
+    let y0 = null, pulled = 0;
+    knob.addEventListener('pointerdown', e => { y0 = e.clientY; pulled = 0; knob.setPointerCapture(e.pointerId); cord.classList.remove('swing'); });
+    knob.addEventListener('pointermove', e => { if (y0 === null) return; pulled = Math.max(0, Math.min(70, e.clientY - y0)); cord.style.height = base + pulled + 'px'; });
+    const release = () => {
+      if (y0 === null) return; y0 = null;
+      cord.style.transition = 'height .35s cubic-bezier(.3,1.7,.5,1)'; cord.style.height = base + 'px';
+      setTimeout(() => { cord.style.transition = ''; }, 380);
+      const did = pulled > 18; if (did) toggle();
+      void cord.offsetWidth; cord.classList.add('swing');
+      pulled = did ? -1 : 0;
+    };
+    knob.addEventListener('pointerup', release); knob.addEventListener('pointercancel', release);
+    // keyboard / plain tap still works
+    knob.addEventListener('click', () => { if (pulled === -1) { pulled = 0; return; } toggle(); cord.classList.remove('swing'); void cord.offsetWidth; cord.classList.add('swing'); });
+    label(); if (root.dataset.theme) metaTheme();
+    if (!store.get('cordSeen', false)) { setTimeout(() => { cord.classList.add('hint', 'swing'); }, 1500); setTimeout(() => cord.classList.remove('hint'), 6000); store.set('cordSeen', true); }
+  })();
 
   /* ---------- start ---------- */
   const q = new URLSearchParams(location.search).get('q');
   if (q) { el.src.value = q; }
   applyUI(); autosize();
-  if (!fieldId) setTimeout(openPicker, 350);
-  else if (q) run();
+  // every visit opens with the profession popup, so you always know which field MiMa translates for
+  setTimeout(openPicker, 300);
+  if (q && fieldId) run();
 })();

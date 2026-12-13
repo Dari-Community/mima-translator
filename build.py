@@ -4,7 +4,7 @@ Run: python3 build.py   (set SITE to the production URL)"""
 import json, os, html
 
 SITE = os.environ.get('SITE', 'https://mima-translator.vercel.app').rstrip('/')
-V = '4'
+V = '5'
 
 PAGES = {
   'en': dict(path='/', lang='en', dir='ltr', og_locale='en_US',
@@ -14,20 +14,19 @@ PAGES = {
     lead='Type or paste in any of the three languages. MiMa finds the language by itself and gives you the other two, tuned to your profession.',
     about_h='Why MiMa is different',
     about=[
-      'Most translators turn every word into a native word, even when nobody talks that way. An Afghan developer says “script” and “deploy” in Dari too; a dictionary turns them into words nobody uses. MiMa knows the difference.',
+      'Most translators turn every word into a native word, even when nobody talks that way. A developer says “script” and “deploy” in Dari too; a dictionary turns them into words nobody uses. MiMa knows the difference.',
       'Pick your field once: software and IT, medicine, engineering, law, business, education, Islamic studies, media, agriculture, NGO work, design or science. MiMa keeps the terms your field keeps and translates the rest naturally, and still shows a fully translated line underneath.',
       'One word on its own opens a dictionary entry with its real meanings, its part of speech, how your field says it, and an example.'
     ],
     faq_h='Questions',
     faq=[
       ('Do I need to choose the source language?', 'No. There is one text box. MiMa recognises English, Dari and Pashto by itself, including the letters only Pashto uses, and translates into the other two languages at once.'),
-      ('Is the Persian Iranian or Afghan?', 'MiMa writes standard Persian as it is written in Afghanistan (Dari), without Iranian slang.'),
       ('Can it translate long text?', 'Yes. Sentences, paragraphs and whole essays up to 12,000 characters.'),
       ('Can it read the text aloud?', 'Yes. Press the speaker icon to hear English, Dari or Pashto in a natural voice.'),
       ('Is there an offline version?', 'The app installs on your phone or computer and opens without internet. Offline translation is in development.'),
       ('Is MiMa free?', 'Yes, MiMa Translator is free to use.')
     ],
-    keywords='Pashto translator, Dari translator, English to Pashto, Pashto to English, English to Dari, Dari to English, Pashto to Persian, Persian to Pashto, Afghan translator, technical translation'),
+    keywords='Pashto translator, Dari translator, English to Pashto, Pashto to English, English to Dari, Dari to English, Pashto to Persian, Persian to Pashto, technical translation'),
   'fa': dict(path='/fa/', lang='fa-AF', dir='rtl', og_locale='fa_AF',
     title='مترجم میما · ترجمهٔ انگلیسی، دری و پشتو مطابق رشتهٔ شما',
     desc='انگلیسی، دری و پشتو را در یک جعبه ترجمه کنید. میما زبان را خودش تشخیص می‌دهد و همان‌طور ترجمه می‌کند که داکتران، برنامه‌نویسان، انجنیران و دیگر متخصصان واقعاً صحبت می‌کنند. رایگان، با قاموس و خواندن طبیعی متن.',
@@ -35,14 +34,13 @@ PAGES = {
     lead='به هر کدام از این سه زبان بنویسید یا پیست کنید. میما زبان را خودش پیدا می‌کند و دو زبان دیگر را، مطابق رشتهٔ شما، به شما می‌دهد.',
     about_h='چرا میما فرق دارد',
     about=[
-      'بیشتر مترجم‌ها هر کلمه را به کلمهٔ بومی برمی‌گردانند، حتی وقتی کسی آن‌طور صحبت نمی‌کند. یک برنامه‌نویس افغان نمی‌گوید «من متن را می‌نویسم»؛ می‌گوید «من اسکریپت را می‌نویسم». میما این فرق را می‌فهمد.',
+      'بیشتر مترجم‌ها هر کلمه را به کلمهٔ بومی برمی‌گردانند، حتی وقتی کسی آن‌طور صحبت نمی‌کند. یک برنامه‌نویس نمی‌گوید «من متن را می‌نویسم»؛ می‌گوید «من اسکریپت را می‌نویسم». میما این فرق را می‌فهمد.',
       'رشتهٔ خود را یک بار انتخاب کنید: نرم‌افزار و آی‌تی، طب، انجنیری، حقوق، تجارت، تعلیم، علوم اسلامی، رسانه، زراعت، مؤسسات، دیزاین یا علوم. میما اصطلاحات رشتهٔ شما را نگه می‌دارد، باقی را طبیعی ترجمه می‌کند و زیر آن ترجمهٔ کامل را هم نشان می‌دهد.',
       'اگر فقط یک کلمه بنویسید، قاموس باز می‌شود: معناهای واقعی، نوع کلمه، اصطلاح رشتهٔ شما و یک مثال.'
     ],
     faq_h='پرسش‌ها',
     faq=[
       ('آیا باید زبان مبدأ را انتخاب کنم؟', 'نه. فقط یک جعبهٔ متن است. میما انگلیسی، دری و پشتو را خودش تشخیص می‌دهد، حتی از روی حروف مخصوص پشتو، و هم‌زمان به دو زبان دیگر ترجمه می‌کند.'),
-      ('فارسی آن ایرانی است یا افغانی؟', 'میما فارسی معیار را همان‌طور که در افغانستان نوشته می‌شود (دری) و بدون اصطلاحات عامیانهٔ ایرانی می‌نویسد.'),
       ('آیا متن طولانی را ترجمه می‌کند؟', 'بله. جمله، پاراگراف و مقالهٔ کامل تا ۱۲٬۰۰۰ حرف.'),
       ('آیا متن را بلند می‌خواند؟', 'بله. روی آیکن بلندگو بزنید تا انگلیسی، دری یا پشتو را با صدای طبیعی بشنوید.'),
       ('نسخهٔ آفلاین دارد؟', 'اپلیکیشن روی موبایل و کمپیوتر نصب می‌شود و بدون انترنت باز می‌شود. ترجمهٔ آفلاین در حال ساخت است.'),
@@ -56,14 +54,13 @@ PAGES = {
     lead='په دې دریو ژبو کې په هره یوه ولیکئ یا پیسټ یې کړئ. میما ژبه پخپله پیدا کوي او نورې دوه ژبې، ستاسو د مسلک سره سمې، درکوي.',
     about_h='میما ولې توپیر لري',
     about=[
-      'ډېری ژباړونکي هره کلمه په کورنۍ کلمه اړوي، که څه هم څوک داسې خبرې نه کوي. یو افغان پروګرامر نه وايي «زه متن لیکم»؛ وايي «زه اسکرېپټ لیکم». میما دا توپیر پېژني.',
+      'ډېری ژباړونکي هره کلمه په کورنۍ کلمه اړوي، که څه هم څوک داسې خبرې نه کوي. یو پروګرامر نه وايي «زه متن لیکم»؛ وايي «زه اسکرېپټ لیکم». میما دا توپیر پېژني.',
       'خپل مسلک یو ځل وټاکئ: سافټویر او آی ټي، طب، انجنیري، حقوق، سوداګري، ښوونه، اسلامي علوم، رسنۍ، کرهڼه، موسسې، ډیزاین یا ساینس. میما ستاسو د مسلک اصطلاحګانې ساتي، پاتې برخه طبیعي ژباړي او لاندې یې بشپړه ژباړه هم ښيي.',
       'که یوازې یوه کلمه ولیکئ، قاموس پرانیستل کېږي: رښتیني ماناوې، د کلمې ډول، ستاسو د مسلک اصطلاح او یوه بېلګه.'
     ],
     faq_h='پوښتنې',
     faq=[
       ('ایا د سرچینې ژبه ټاکل اړین دي؟', 'نه. یوازې یو متن بکس دی. میما انګلیسي، دري او پښتو پخپله پېژني، حتی د پښتو له ځانګړو تورو، او سمدستي یې نورو دوو ژبو ته ژباړي.'),
-      ('دري یې ایراني ده که افغاني؟', 'میما معیاري فارسي هغسې لیکي لکه په افغانستان کې چې لیکل کېږي (دري)، پرته له ایراني عامیانه اصطلاحګانو.'),
       ('ایا اوږد متن ژباړلی شي؟', 'هو. جملې، پراګرافونه او بشپړې مقالې تر ۱۲٬۰۰۰ تورو پورې.'),
       ('ایا متن په لوړ غږ لوستلی شي؟', 'هو. د سپیکر په نښه ټک وکړئ او انګلیسي، دري یا پښتو په طبیعي غږ واورئ.'),
       ('آفلاین نسخه لري؟', 'اپلیکېشن په موبایل او کمپیوټر نصبېږي او له انټرنېټ پرته پرانیستل کېږي. آفلاین ژباړه جوړېږي.'),

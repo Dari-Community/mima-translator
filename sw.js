@@ -1,7 +1,7 @@
 // MiMa Translator service worker: the app opens without internet.
-const CACHE = 'mima-v3';
-const SHELL = ['/', '/fa/', '/ps/', '/style.css?v=1', '/app.js?v=1', '/fields.js?v=1', '/icons.js?v=1',
-  '/assets/naskh-400-700.woff2', '/assets/as-400.woff2', '/assets/as-500.woff2', '/assets/as-700.woff2', '/assets/al-500-700.woff2',
+const CACHE = 'mima-v5';
+const SHELL = ['/', '/fa/', '/ps/', '/style.css?v=5', '/app.js?v=5', '/fields.js?v=5', '/icons.js?v=5',
+  '/assets/titr.woff2', '/assets/pop-400.woff2', '/assets/pop-500.woff2', '/assets/pop-600.woff2', '/assets/pop-700.woff2', '/assets/dari-community.png',
   '/icons/icon-192.png', '/icons/icon-512.png', '/favicon.ico', '/manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
