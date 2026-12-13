@@ -66,7 +66,7 @@
   }
 
 /* ---------- pull-cord light switch (Afghan tassel) ---------- */
-.cord { position: fixed; top: 0; right: 16px; z-index: 40; width: 52px; height: 104px; display: flex; flex-direction: column; align-items: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transform-origin: 50% 0; pointer-events: none; }
+.cord { position: absolute; top: 0; right: 16px; z-index: 40; width: 52px; height: 104px; display: flex; flex-direction: column; align-items: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transform-origin: 50% 0; pointer-events: none; }
 .cord-line { width: 5px; flex: 1; border-radius: 3px; background: repeating-linear-gradient(-35deg, #9e2b2b 0 4px, #e2a72e 4px 6px, #6e1c1c 6px 9px, #e2a72e 9px 11px); box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25); }
 .cord-knob { pointer-events: auto; position: relative; width: 52px; height: 78px; margin-top: -2px; padding: 0; border: 0; background: none; display: flex; flex-direction: column; align-items: center; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
 .cord-knob:active { cursor: grabbing; }
@@ -379,8 +379,9 @@ h2 { font-size: 1.25rem; font-weight: 700; margin: 0 0 12px; letter-spacing: -.0
 .pop[open] .pop-kicker, .pop[open] h2, .pop[open] .pop-desc, .pop[open] .pop-sel, .pop[open] #pick-ok { animation: rise .5s ease both; }
 .pop[open] h2 { animation-delay: .08s; } .pop[open] .pop-desc { animation-delay: .14s; } .pop[open] .pop-sel { animation-delay: .2s; } .pop[open] #pick-ok { animation-delay: .26s; }
 .pop-band { animation: drift 40s linear infinite; }
-.sr { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
-.sr.in { opacity: 1; transform: none; }
+@supports (animation-timeline: view()) {
+  .about > *, .faq h2, .faq details, .foot > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+}
 .faq details[open] p { animation: rise .35s ease both; }
 .res, .faq details, #recent-list li { transition: transform .25s ease, box-shadow .25s ease; }
 @media (hover: hover) { .res:hover { transform: translateY(-3px); } #recent-list li:hover { transform: translateX(3px); } [dir=rtl] #recent-list li:hover { transform: translateX(-3px); } }

@@ -606,12 +606,6 @@ ${ic ? `<key>Icon</key><data>${ic}</data>` : ''}
     if (!store.get('cordSeen', false)) { setTimeout(() => { cord.classList.add('hint'); swing(); }, 1500); setTimeout(() => cord.classList.remove('hint'), 6500); store.set('cordSeen', true); }
   })();
 
-  /* ---------- scroll reveal ---------- */
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -40px 0px' });
-    $$('.about > *, .faq details, .faq h2, .foot > *').forEach((n, k) => { n.classList.add('sr'); n.style.transitionDelay = (k % 5) * 60 + 'ms'; io.observe(n); });
-  }
-
   /* ---------- start ---------- */
   const q = new URLSearchParams(location.search).get('q');
   if (q) { el.src.value = q; }
