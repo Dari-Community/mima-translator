@@ -176,8 +176,9 @@
     if (!v) { el.out.innerHTML = ''; lastResult = null; return; }
     if (v.length <= 600) timer = setTimeout(run, 1100);
   });
-  el.src.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
-  el.go.addEventListener('click', run);
+  el.src.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(true); } });
+  el.go.addEventListener('click', () => run(true));
+  el.src.addEventListener('blur', () => { if (lastResult && lastResult.text === el.src.value.trim()) { clearTimeout(saveTimer); remember(lastResult); } });
   $('#clear').addEventListener('click', () => { el.src.value = ''; override = null; el.out.innerHTML = ''; lastResult = null; updateMeta(); autosize(); el.src.focus(); });
   $('#paste').addEventListener('click', async () => {
     try { const s = await navigator.clipboard.readText(); if (s) { el.src.value = s; autosize(); updateMeta(); run(); } } catch { el.src.focus(); }
@@ -188,7 +189,9 @@
   /* ---------- translate ---------- */
   const isWord = s => !/\s/.test(s.trim()) && s.trim().length <= 40 && !/[.!?؟،,;]/.test(s.trim().slice(0, -1));
   let lastResult = null;
-  async function run() {
+  let saveTimer;
+  async function run(manual) {
+    manual = manual === true;
     clearTimeout(timer);
     const text = el.src.value.trim();
     const src = source();
@@ -210,7 +213,8 @@
       if (!r.ok) throw new Error(r.status === 413 ? t('tooLong') : t('busy'));
       lastResult = { text, src, field: f.id, mode: j.mode, result: j.result };
       render(lastResult);
-      remember(lastResult);
+      clearTimeout(saveTimer);
+      if (manual) remember(lastResult); else saveTimer = setTimeout(() => remember(lastResult), 4000);
     } catch (e) {
       if (id === lastReq) showNote(e.message || t('busy'));
     } finally {
@@ -401,7 +405,10 @@
 
   /* ---------- recent ---------- */
   function remember(r) {
-    recent = [r, ...recent.filter(x => !(x.text === r.text && x.field === r.field))].slice(0, 12);
+    const k = x => x.text.replace(/\s+/g, ' ').trim().toLowerCase();
+    const a = k(r);
+    // drop older entries that are the same text, or an earlier/later stage of the same sentence
+    recent = [r, ...recent.filter(x => { const b = k(x); return !(b === a || a.startsWith(b) || b.startsWith(a)); })].slice(0, 12);
     store.set('recent', recent); renderRecent();
   }
   function renderRecent() {
