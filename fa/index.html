@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="fa-AF" href="https://mima-translator.vercel.app/fa/">
   <link rel="alternate" hreflang="ps-AF" href="https://mima-translator.vercel.app/ps/">
   <link rel="alternate" hreflang="x-default" href="https://mima-translator.vercel.app/">
-  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1f26" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
 
   <meta property="og:type" content="website">
@@ -39,43 +39,45 @@
   <meta name="apple-mobile-web-app-title" content="MiMa">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-  <link rel="preload" href="/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=1">
+  <link rel="preload" href="/assets/naskh-400-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/as-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=3">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "MiMa Translator", "alternateName": ["مترجم میما", "میما ژباړونکی"], "url": "https://mima-translator.vercel.app/fa/", "description": "انگلیسی، دری و پشتو را در یک جعبه ترجمه کنید. میما زبان را خودش تشخیص می‌دهد و همان‌طور ترجمه می‌کند که داکتران، برنامه‌نویسان، انجنیران و دیگر متخصصان واقعاً صحبت می‌کنند. رایگان، با قاموس و خواندن طبیعی متن.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web, Android, iOS, Windows, macOS", "inLanguage": ["en", "fa-AF", "ps-AF"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://mima-translator.vercel.app/og.png", "publisher": {"@type": "Organization", "name": "Dari Community", "url": "https://daricommunity.vercel.app", "logo": "https://mima-translator.vercel.app/assets/dari-community.png"}}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "fa-AF", "mainEntity": [{"@type": "Question", "name": "آیا باید زبان مبدأ را انتخاب کنم؟", "acceptedAnswer": {"@type": "Answer", "text": "نه. فقط یک جعبهٔ متن است. میما انگلیسی، دری و پشتو را خودش تشخیص می‌دهد، حتی از روی حروف مخصوص پشتو، و هم‌زمان به دو زبان دیگر ترجمه می‌کند."}}, {"@type": "Question", "name": "فارسی آن ایرانی است یا افغانی؟", "acceptedAnswer": {"@type": "Answer", "text": "میما فارسی معیار را همان‌طور که در افغانستان نوشته می‌شود (دری) و بدون اصطلاحات عامیانهٔ ایرانی می‌نویسد."}}, {"@type": "Question", "name": "آیا متن طولانی را ترجمه می‌کند؟", "acceptedAnswer": {"@type": "Answer", "text": "بله. جمله، پاراگراف و مقالهٔ کامل تا ۱۲٬۰۰۰ حرف."}}, {"@type": "Question", "name": "آیا متن را بلند می‌خواند؟", "acceptedAnswer": {"@type": "Answer", "text": "بله. روی آیکن بلندگو بزنید تا انگلیسی، دری یا پشتو را با صدای طبیعی بشنوید."}}, {"@type": "Question", "name": "نسخهٔ آفلاین دارد؟", "acceptedAnswer": {"@type": "Answer", "text": "اپلیکیشن روی موبایل و کمپیوتر نصب می‌شود و بدون انترنت باز می‌شود. ترجمهٔ آفلاین در حال ساخت است."}}, {"@type": "Question", "name": "میما رایگان است؟", "acceptedAnswer": {"@type": "Answer", "text": "بله، مترجم میما رایگان است."}}]}]</script>
 </head>
 <body>
   <a class="skip" href="#src">Skip to translator</a>
 
   <header class="top">
-    <a class="brand" href="https://daricommunity.vercel.app" rel="noopener">
-      <img src="/assets/dari-community.png" width="30" height="30" alt="">
-      <span class="brand-txt"><b>Dari Community</b><span>دري کمیونټي</span></span>
+    <a class="brand" href="./" aria-label="MiMa Translator">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--lapis)"/><path d="M10 28V13.5c0-.9 1.1-1.3 1.7-.6L20 22l8.3-9.1c.6-.7 1.7-.3 1.7.6V28" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="31" r="2.4" fill="var(--saffron)"/></svg>
+      <span class="brand-name">MiMa <span>Translator</span></span>
     </a>
     <div class="top-r">
       <button id="install" class="ghost" type="button" hidden data-t="install">Install</button>
-      <nav class="ui-switch" aria-label="Interface language">
-        <a href="/" data-ui="en" hreflang="en">EN</a>
-        <a href="/fa/" data-ui="fa" hreflang="fa-AF" lang="fa-AF">دری</a>
-        <a href="/ps/" data-ui="ps" hreflang="ps-AF" lang="ps-AF">پښتو</a>
-      </nav>
+      <label class="ui-pick">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.6 2.7 2.6 14.3 0 17M12 3.5c-2.6 2.7-2.6 14.3 0 17" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <select id="ui-sel" aria-label="Interface language">
+          <option value="en" data-href="/">English</option>
+          <option value="fa" data-href="/fa/" lang="fa-AF">دری</option>
+          <option value="ps" data-href="/ps/" lang="ps-AF">پښتو</option>
+        </select>
+      </label>
     </div>
   </header>
 
   <main class="wrap">
     <section class="intro">
-      <p class="mark" aria-hidden="true">MiMa<span>Translator</span></p>
-      <h1>انگلیسی، دری و پشتو؛ همان‌طور که اهل رشتهٔ شما می‌گویند.</h1>
+      <h1>مترجم انگلیسی، دری و پشتو</h1>
       <p class="lead">به هر کدام از این سه زبان بنویسید یا پیست کنید. میما زبان را خودش پیدا می‌کند و دو زبان دیگر را، مطابق رشتهٔ شما، به شما می‌دهد.</p>
     </section>
 
     <div class="bar">
-      <button id="field-btn" class="field" type="button" aria-haspopup="dialog">
+      <label class="field" id="field-wrap">
         <span id="field-ico" class="field-ico"></span>
-        <span class="field-lbl" data-t="field">Field</span>
-        <span id="field-name" class="field-name">General</span>
-        <span class="field-chg" data-t="change">Change</span>
-      </button>
+        <span class="sr" data-t="field">Field</span>
+        <select id="field-sel" aria-label="Field"></select>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </label>
       <button id="keep-btn" class="link" type="button" data-t="keepTitle">Words to keep</button>
     </div>
 
@@ -128,21 +130,23 @@
 
   <footer class="foot">
     <span>MiMa Translator</span>
-    <span>·</span>
+    <span aria-hidden="true">·</span>
     <a href="https://daricommunity.vercel.app" rel="noopener">Dari Community</a>
   </footer>
 
-  <div id="picker" class="picker" role="dialog" aria-modal="true" aria-labelledby="pick-title" hidden>
-    <div class="picker-in">
-      <div class="picker-h">
-        <p class="mark small" aria-hidden="true">MiMa<span>Translator</span></p>
-        <button id="pick-close" class="x" type="button" aria-label="Close">×</button>
-      </div>
+  <dialog id="picker" class="pop" aria-labelledby="pick-title">
+    <form method="dialog" class="pop-in">
+      <span class="pop-ico" id="pick-ico"></span>
       <h2 id="pick-title" data-t="pickTitle">What do you do?</h2>
-      <p class="picker-lead" data-t="pickLead"></p>
-      <ul id="pick-list" class="pick-list"></ul>
-    </div>
-  </div>
+      <p class="pop-lead" data-t="pickLead"></p>
+      <label class="field big">
+        <select id="pick-sel" aria-labelledby="pick-title"></select>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </label>
+      <p id="pick-desc" class="pop-desc"></p>
+      <button id="pick-ok" class="go" type="submit" data-t="start">Start translating</button>
+    </form>
+  </dialog>
 
   <dialog id="keep" class="keep">
     <h2 data-t="keepTitle">Words to keep</h2>
@@ -151,8 +155,8 @@
     <div class="keep-a"><button id="keep-cancel" type="button" class="link" data-t="close">Close</button><button id="keep-save" type="button" class="go sm" data-t="save">Save</button></div>
   </dialog>
 
-  <script src="/fields.js?v=1"></script>
-  <script src="/icons.js?v=1"></script>
-  <script src="/app.js?v=1"></script>
+  <script src="/fields.js?v=3"></script>
+  <script src="/icons.js?v=3"></script>
+  <script src="/app.js?v=3"></script>
 </body>
 </html>

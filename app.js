@@ -15,7 +15,7 @@
     en: {
       langName: { en: 'English', fa: 'Dari', ps: 'Pashto' },
       pickTitle: 'What do you do?',
-      pickLead: 'MiMa translates the way people in your line of work actually speak. Pick one; you can change it any time.',
+      pickLead: 'MiMa keeps the words your field really uses. You can change this any time.', start: 'Start translating',
       field: 'Field', change: 'Change',
       placeholder: 'Type or paste in English, Dari or Pashto…',
       detected: 'detected', auto: 'Detect automatically', typing: 'Start typing',
@@ -32,7 +32,7 @@
     fa: {
       langName: { en: 'انگلیسی', fa: 'دری', ps: 'پشتو' },
       pickTitle: 'شما در کدام رشته کار می‌کنید؟',
-      pickLead: 'میما همان‌طور ترجمه می‌کند که اهل رشتهٔ شما واقعاً صحبت می‌کنند. یکی را انتخاب کنید؛ هر وقت خواستید می‌توانید تغییرش دهید.',
+      pickLead: 'میما کلمه‌هایی را که اهل رشتهٔ شما به کار می‌برند نگه می‌دارد. هر وقت خواستید تغییرش دهید.', start: 'شروع ترجمه',
       field: 'رشته', change: 'تغییر',
       placeholder: 'به انگلیسی، دری یا پشتو بنویسید یا پیست کنید…',
       detected: 'تشخیص داده شد', auto: 'تشخیص خودکار', typing: 'شروع به نوشتن کنید',
@@ -49,7 +49,7 @@
     ps: {
       langName: { en: 'انګلیسي', fa: 'دري', ps: 'پښتو' },
       pickTitle: 'تاسو په کوم مسلک کې کار کوئ؟',
-      pickLead: 'میما هغسې ژباړه کوي لکه ستاسو د مسلک خلک چې په رښتیا خبرې کوي. یو یې وټاکئ؛ هر وخت یې بدلولی شئ.',
+      pickLead: 'میما هغه کلمې ساتي چې ستاسو د مسلک خلک یې کاروي. هر وخت یې بدلولی شئ.', start: 'ژباړه پیل کړئ',
       field: 'مسلک', change: 'بدلول',
       placeholder: 'په انګلیسي، دري یا پښتو ولیکئ یا یې پیسټ کړئ…',
       detected: 'وپېژندل شوه', auto: 'په خپله پېژندنه', typing: 'لیکل پیل کړئ',
@@ -108,8 +108,8 @@
   /* ---------- elements ---------- */
   const el = {
     src: $('#src'), meta: $('#src-meta'), lang: $('#src-lang'), count: $('#src-count'),
-    go: $('#go'), out: $('#out'), fieldName: $('#field-name'), fieldBtn: $('#field-btn'),
-    picker: $('#picker'), pickList: $('#pick-list'), recentList: $('#recent-list'), offline: $('#offline'),
+    go: $('#go'), out: $('#out'), fieldSel: $('#field-sel'),
+    picker: $('#picker'), pickSel: $('#pick-sel'), recentList: $('#recent-list'), offline: $('#offline'),
     keepDlg: $('#keep'), keepArea: $('#keep-area')
   };
 
@@ -117,45 +117,41 @@
   function applyUI() {
     $$('[data-t]').forEach(n => { n.textContent = t(n.dataset.t); });
     $$('[data-tp]').forEach(n => { n.placeholder = t(n.dataset.tp); });
-    $$('.ui-switch a').forEach(a => { if (a.dataset.ui === ui) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    el.fieldName.textContent = field().n[ui];
-    $('#field-ico').innerHTML = icon(field().id);
+    $('#ui-sel').value = ui;
     renderPicker(); updateMeta(); renderRecent();
     if (lastResult) render(lastResult);
   }
   // switching interface language opens that language's page and keeps the text
-  $$('.ui-switch a').forEach(a => a.addEventListener('click', e => {
-    store.set('ui', a.dataset.ui);
+  $('#ui-sel').addEventListener('change', e => {
+    const o = e.target.selectedOptions[0]; store.set('ui', o.value);
     const v = el.src.value.trim();
-    if (v && v.length < 1500) { e.preventDefault(); location.href = a.getAttribute('href') + '?q=' + encodeURIComponent(v); }
-  }));
+    location.href = o.dataset.href + (v && v.length < 1500 ? '?q=' + encodeURIComponent(v) : '');
+  });
 
-  /* ---------- profession picker ---------- */
-  function renderPicker() {
-    el.pickList.innerHTML = '';
-    FIELDS.forEach((f, i) => {
-      const li = document.createElement('li');
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'pick' + (f.id === fieldId ? ' on' : '');
-      b.innerHTML = `<span class="pick-no">${digits(String(i + 1).padStart(2, '0'))}</span><span class="pick-ico">${icon(f.id)}</span><span class="pick-name"></span><span class="pick-desc"></span>`;
-      b.querySelector('.pick-name').textContent = f.n[ui];
-      b.querySelector('.pick-desc').textContent = f.d[ui];
-      b.addEventListener('click', () => {
-        fieldId = f.id; store.set('field', fieldId);
-        el.fieldName.textContent = f.n[ui];
-        $('#field-ico').innerHTML = icon(f.id);
-        closePicker();
-        if (el.src.value.trim()) run();
-      });
-      li.appendChild(b); el.pickList.appendChild(li);
-    });
+  /* ---------- profession: dropdowns ---------- */
+  function fillSel(sel) {
+    sel.innerHTML = '';
+    FIELDS.forEach(f => { const o = document.createElement('option'); o.value = f.id; o.textContent = f.n[ui]; sel.appendChild(o); });
   }
-  function openPicker() { el.picker.hidden = false; document.body.classList.add('locked'); setTimeout(() => ($('.pick.on', el.picker) || $('.pick', el.picker)).focus(), 30); }
-  function closePicker() { if (!fieldId) return; el.picker.hidden = true; document.body.classList.remove('locked'); el.src.focus({ preventScroll: true }); }
-  el.fieldBtn.addEventListener('click', openPicker);
-  $('#pick-close').addEventListener('click', closePicker);
-  el.picker.addEventListener('keydown', e => { if (e.key === 'Escape') closePicker(); });
+  function setField(id, go) {
+    fieldId = id; store.set('field', id);
+    el.fieldSel.value = id; $('#field-ico').innerHTML = icon(id);
+    if (go && el.src.value.trim()) run();
+  }
+  function showPickDesc() {
+    const f = FIELDS.find(x => x.id === el.pickSel.value) || FIELDS[0];
+    $('#pick-desc').textContent = f.d[ui]; $('#pick-ico').innerHTML = icon(f.id);
+  }
+  function renderPicker() {
+    fillSel(el.fieldSel); fillSel(el.pickSel);
+    el.fieldSel.value = field().id; el.pickSel.value = fieldId || 'general';
+    $('#field-ico').innerHTML = icon(field().id); showPickDesc();
+  }
+  el.fieldSel.addEventListener('change', () => setField(el.fieldSel.value, true));
+  el.pickSel.addEventListener('change', showPickDesc);
+  el.picker.addEventListener('close', () => { setField(el.pickSel.value, true); });
+  el.picker.addEventListener('cancel', e => e.preventDefault());
+  function openPicker() { if (el.picker.showModal) el.picker.showModal(); else el.picker.setAttribute('open', ''); }
 
   /* ---------- source box ---------- */
   function source() { return override || detect(el.src.value); }
@@ -283,11 +279,11 @@
   /* ---------- share as image ---------- */
   async function shareImage(b) {
     const r = lastResult; if (!r) return;
-    try { await document.fonts.ready; await Promise.all(['400 20px Newsreader', '400 20px Vazirmatn', '500 20px "Plex Mono"'].map(f => document.fonts.load(f, 'aاب'))); } catch {}
+    try { await document.fonts.ready; await Promise.all(['400 20px "Alegreya Sans"', '700 20px Alegreya', '400 20px "Noto Naskh"'].map(f => document.fonts.load(f, 'aاب'))); } catch {}
     const W = 1080, P = 80, IW = W - P * 2, S = 2;
-    const C = { paper: '#f3efe6', card: '#fbf9f4', ink: '#1b1916', ink2: '#5c564c', ink3: '#8f877a', rule: '#d9d2c4', acc: '#b8401f' };
-    const fam = l => RTL[l] ? 'Vazirmatn, Tahoma, sans-serif' : 'Newsreader, Georgia, serif';
-    const mono = '"Plex Mono", ui-monospace, monospace';
+    const C = { paper: '#f6f4ef', card: '#ffffff', ink: '#1d2430', ink2: '#58606b', ink3: '#8a909a', rule: '#e2dfd7', acc: '#2c4a96', sf: '#d39a2c' };
+    const fam = l => RTL[l] ? '"Noto Naskh", Tahoma, serif' : '"Alegreya Sans", sans-serif';
+    const mono = '"Alegreya Sans", sans-serif';
     const m = document.createElement('canvas').getContext('2d');
     const wrap = (txt, font, rtl) => {
       m.font = font; m.direction = rtl ? 'rtl' : 'ltr';
@@ -314,7 +310,7 @@
         main = (d.senses || []).slice(0, 3).map(x => (x.translations || []).join(l === 'en' ? ', ' : '، ')).join(l === 'en' ? '; ' : '؛ ');
         if (d.field && d.field.term) plain = fName + ': ' + d.field.term;
       } else { main = d.field; if (r.field !== 'general' && d.plain && norm(d.plain) !== norm(d.field)) plain = d.plain; }
-      const mf = `500 44px ${fam(l)}`, pf = `400 28px ${fam(l)}`;
+      const mf = `500 42px ${fam(l)}`, pf = `400 28px ${fam(l)}`;
       blocks.push({ lang: l, label: t('langName')[l], lines: wrap(main, mf, RTL[l]), font: mf, lh: RTL[l] ? 72 : 58, col: C.ink,
         plain: plain ? wrap(plain, pf, RTL[l]) : null, pfont: pf, plh: RTL[l] ? 50 : 40 });
     }
@@ -327,14 +323,17 @@
     c.fillStyle = C.paper; c.fillRect(0, 0, W, H);
     // header
     let y = P;
-    c.fillStyle = C.acc; c.fillRect(P, y + 14, 16, 16);
-    c.fillStyle = C.ink; c.font = '600 36px Newsreader, Georgia, serif'; c.textBaseline = 'middle'; c.direction = 'ltr'; c.textAlign = 'left';
-    c.fillText('MiMa', P + 30, y + 22);
-    const mw = c.measureText('MiMa').width;
-    c.font = `500 18px ${mono}`; c.fillStyle = C.ink3; c.fillText('TRANSLATOR', P + 46 + mw, y + 24);
-    c.font = `500 22px ${RTL[ui] ? 'Vazirmatn, sans-serif' : 'Newsreader, serif'}`; c.fillStyle = C.ink2; c.textAlign = 'right';
+    c.fillStyle = C.acc; c.beginPath(); (c.roundRect ? c.roundRect(P, y, 44, 44, 12) : c.rect(P, y, 44, 44)); c.fill();
+    c.strokeStyle = '#fff'; c.lineWidth = 3.5; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath();
+    c.moveTo(P + 11, y + 31); c.lineTo(P + 11, y + 14); c.lineTo(P + 22, y + 25); c.lineTo(P + 33, y + 14); c.lineTo(P + 33, y + 31); c.stroke();
+    c.fillStyle = C.sf; c.beginPath(); c.arc(P + 22, y + 35, 2.6, 0, 7); c.fill();
+    c.fillStyle = C.ink; c.font = '700 34px Alegreya, serif'; c.textBaseline = 'middle'; c.direction = 'ltr'; c.textAlign = 'left';
+    c.fillText('MiMa', P + 60, y + 22);
+    const mw = c.measureText('MiMa ').width;
+    c.font = `400 30px "Alegreya Sans", sans-serif`; c.fillStyle = C.ink2; c.fillText('Translator', P + 60 + mw, y + 23);
+    c.font = `500 24px ${RTL[ui] ? '"Noto Naskh", serif' : '"Alegreya Sans", sans-serif'}`; c.fillStyle = C.ink2; c.textAlign = 'right';
     c.fillText(fName, W - P, y + 22);
-    y += 60; c.fillStyle = C.ink; c.fillRect(P, y, IW, 3); y += 40;
+    y += 68; c.fillStyle = C.rule; c.fillRect(P, y, IW, 2); y += 40;
     const line = (txt, font, color, rtl, yy, x0 = P + 20, x1 = W - P - 20) => {
       c.font = font; c.fillStyle = color; c.direction = rtl ? 'rtl' : 'ltr'; c.textAlign = rtl ? 'right' : 'left';
       c.fillText(txt, rtl ? x1 : x0, yy);
@@ -344,20 +343,20 @@
       const h = bh(bl);
       if (!bl.src) { c.fillStyle = C.card; c.strokeStyle = C.rule; c.lineWidth = 1.5; c.beginPath(); (c.roundRect ? c.roundRect(P, y, IW, h, 14) : c.rect(P, y, IW, h)); c.fill(); c.stroke(); }
       c.textBaseline = 'middle';
-      line(bl.label.toUpperCase(), `600 19px ${RTL[ui] ? 'Vazirmatn, sans-serif' : mono}`, bl.src ? C.ink3 : C.acc, RTL[ui], y + 38);
+      line(bl.label, `700 22px ${RTL[ui] ? '"Noto Naskh", serif' : mono}`, bl.src ? C.ink3 : C.acc, RTL[ui], y + 38);
       let yy = y + 80 + bl.lh / 2 - 6;
       for (const ln of bl.lines) { line(ln, bl.font, bl.col, rtl, yy); yy += bl.lh; }
       if (bl.plain) {
         yy += 4 - bl.lh / 2; c.strokeStyle = C.rule; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(P + 20, yy); c.lineTo(W - P - 20, yy); c.stroke(); c.setLineDash([]);
-        yy += 28; line(t('plain'), `500 16px ${RTL[ui] ? 'Vazirmatn, sans-serif' : mono}`, C.ink3, RTL[ui], yy); yy += 14 + bl.plh / 2;
+        yy += 28; line(t('plain'), `500 19px ${RTL[ui] ? '"Noto Naskh", serif' : mono}`, C.ink3, RTL[ui], yy); yy += 14 + bl.plh / 2;
         for (const ln of bl.plain) { line(ln, bl.pfont, C.ink2, rtl, yy); yy += bl.plh; }
       }
       y += h + 24;
     }
     y += 20; c.fillStyle = C.rule; c.fillRect(P, y, IW, 1.5); y += 40;
-    c.direction = 'ltr'; c.textAlign = 'left'; c.font = `500 20px ${mono}`; c.fillStyle = C.ink3;
+    c.direction = 'ltr'; c.textAlign = 'left'; c.font = `500 22px ${mono}`; c.fillStyle = C.ink3;
     c.fillText(location.host || 'mima-translator.vercel.app', P, y);
-    c.textAlign = 'right'; c.font = '500 22px Newsreader, serif'; c.fillText('Dari Community', W - P, y);
+    c.textAlign = 'right'; c.font = '500 22px "Alegreya Sans", sans-serif'; c.fillText('Dari Community', W - P, y);
     const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
     if (!blob) return;
     const name = 'mima-translation-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.png';
@@ -438,7 +437,6 @@
   const q = new URLSearchParams(location.search).get('q');
   if (q) { el.src.value = q; }
   applyUI(); autosize();
-  if (!fieldId) { el.picker.hidden = false; document.body.classList.add('locked'); $('#pick-close').hidden = true; }
+  if (!fieldId) setTimeout(openPicker, 350);
   else if (q) run();
-  el.pickList.addEventListener('click', () => { $('#pick-close').hidden = false; });
 })();

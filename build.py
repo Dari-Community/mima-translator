@@ -4,17 +4,17 @@ Run: python3 build.py   (set SITE to the production URL)"""
 import json, os, html
 
 SITE = os.environ.get('SITE', 'https://mima-translator.vercel.app').rstrip('/')
-V = '1'
+V = '3'
 
 PAGES = {
   'en': dict(path='/', lang='en', dir='ltr', og_locale='en_US',
     title='MiMa Translator · English, Dari and Pashto translation by profession',
     desc='Translate English, Dari (Persian) and Pashto in one box. MiMa detects the language on its own and translates the way doctors, developers, engineers and other professionals really speak. Free, with a dictionary and natural read-aloud.',
-    h1='English, Dari and Pashto, translated the way your field speaks.',
+    h1='Translator for English, Dari and Pashto',
     lead='Type or paste in any of the three languages. MiMa finds the language by itself and gives you the other two, tuned to your profession.',
     about_h='Why MiMa is different',
     about=[
-      'Most translators turn every word into a native word, even when nobody talks that way. Say “I will write the script” to an Afghan developer and they say ⁧«من اسکریپت را می‌نویسم»⁩, not ⁧«من متن را می‌نویسم»⁩. MiMa knows the difference.',
+      'Most translators turn every word into a native word, even when nobody talks that way. An Afghan developer says “script” and “deploy” in Dari too; a dictionary turns them into words nobody uses. MiMa knows the difference.',
       'Pick your field once: software and IT, medicine, engineering, law, business, education, Islamic studies, media, agriculture, NGO work, design or science. MiMa keeps the terms your field keeps and translates the rest naturally, and still shows a fully translated line underneath.',
       'One word on its own opens a dictionary entry with its real meanings, its part of speech, how your field says it, and an example.'
     ],
@@ -31,7 +31,7 @@ PAGES = {
   'fa': dict(path='/fa/', lang='fa-AF', dir='rtl', og_locale='fa_AF',
     title='مترجم میما · ترجمهٔ انگلیسی، دری و پشتو مطابق رشتهٔ شما',
     desc='انگلیسی، دری و پشتو را در یک جعبه ترجمه کنید. میما زبان را خودش تشخیص می‌دهد و همان‌طور ترجمه می‌کند که داکتران، برنامه‌نویسان، انجنیران و دیگر متخصصان واقعاً صحبت می‌کنند. رایگان، با قاموس و خواندن طبیعی متن.',
-    h1='انگلیسی، دری و پشتو؛ همان‌طور که اهل رشتهٔ شما می‌گویند.',
+    h1='مترجم انگلیسی، دری و پشتو',
     lead='به هر کدام از این سه زبان بنویسید یا پیست کنید. میما زبان را خودش پیدا می‌کند و دو زبان دیگر را، مطابق رشتهٔ شما، به شما می‌دهد.',
     about_h='چرا میما فرق دارد',
     about=[
@@ -52,7 +52,7 @@ PAGES = {
   'ps': dict(path='/ps/', lang='ps-AF', dir='rtl', og_locale='ps_AF',
     title='میما ژباړونکی · انګلیسي، دري او پښتو ژباړه ستاسو د مسلک سره سم',
     desc='انګلیسي، دري او پښتو په یوه بکس کې وژباړئ. میما ژبه پخپله پېژني او هغسې ژباړه کوي لکه ډاکټران، پروګرامران، انجنیران او نور مسلکي کسان چې په رښتیا خبرې کوي. وړیا، له قاموس او طبیعي لوستلو سره.',
-    h1='انګلیسي، دري او پښتو؛ هغسې لکه ستاسو د مسلک خلک چې وايي.',
+    h1='د انګلیسي، دري او پښتو ژباړونکی',
     lead='په دې دریو ژبو کې په هره یوه ولیکئ یا پیسټ یې کړئ. میما ژبه پخپله پیدا کوي او نورې دوه ژبې، ستاسو د مسلک سره سمې، درکوي.',
     about_h='میما ولې توپیر لري',
     about=[

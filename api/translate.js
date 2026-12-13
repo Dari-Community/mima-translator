@@ -46,6 +46,7 @@ function textPrompt({ source, targets, field, keep }) {
   }
   L.push(
     ``,
+    `SCRIPT RULE: Dari and Pashto text must never contain Latin (English) letters. Every loanword is spelled in Persian/Pashto script as Afghans write it: deploy -> دیپلوی, server -> سرور, email -> ایمیل, laptop -> لپ‌تاپ, X-ray -> اکس‌ری, Wi-Fi -> وای‌فای. Only digits, URLs, email addresses and code inside backticks may stay as they are.`,
     `Return strict JSON only, no markdown fences: {${targets.map(t => `"${t}": {"field": string, "plain": string}`).join(', ')}}`
   );
   return L.filter(Boolean).join('\n');
@@ -59,6 +60,7 @@ function wordPrompt({ source, targets, field }) {
     `The user looked up ONE word or short term in ${LANGS[source]}. Give its real dictionary meaning for each target language:`,
     ...targets.map(t => `- "${t}": ${LANGS[t]}`),
     `"translations" must be real native words; loanwords only go in "field".`,
+    `Dari and Pashto values never contain Latin letters (except "headword", "pron" and "example.source"): spell loanwords in Persian/Pashto script.`,
     `If the input is not a real word, still give your best entry.`,
     `Return strict JSON only, no markdown fences: {${targets.map(t => `"${t}": ENTRY`).join(', ')}} where ENTRY is ${entry('x')}`
   ].join('\n');
@@ -118,8 +120,17 @@ module.exports = async function handler(req, res) {
   let lastErr;
   for (const m of MODELS) {
     try {
-      const data = parseJSON(await callGemini(m, key, body));
+      let data = parseJSON(await callGemini(m, key, body));
       if (!targets.every(t => data[t])) throw Object.assign(new Error('Incomplete answer'), { status: 502 });
+      const bad = latinIn(data, targets);
+      if (bad.length) {
+        try {
+          const fix = { ...body, contents: [...body.contents, { role: 'model', parts: [{ text: JSON.stringify(data) }] },
+            { role: 'user', parts: [{ text: `Your Dari/Pashto text still has English letters: ${bad.join(', ')}. Rewrite each of them in Persian/Pashto script as Afghans spell the loanword, change nothing else, and return the same JSON.` }] }] };
+          const fixed = parseJSON(await callGemini(m, key, fix));
+          if (targets.every(t => fixed[t]) && latinIn(fixed, targets).length < bad.length) data = fixed;
+        } catch {}
+      }
       return res.status(200).json({ source, mode: isWord ? 'word' : 'text', result: data });
     } catch (e) {
       lastErr = e;
@@ -129,5 +140,18 @@ module.exports = async function handler(req, res) {
   }
   res.status(502).json({ error: 'busy', detail: String(lastErr?.message || '') });
 };
+
+function latinIn(data, targets) {
+  const out = new Set();
+  const scan = v => {
+    if (typeof v === 'string') {
+      const clean = v.replace(/`[^`]*`/g, '').replace(/\bhttps?:\/\/\S+/g, '').replace(/\S+@\S+\.\S+/g, '');
+      (clean.match(/[A-Za-z][A-Za-z.\-]+/g) || []).forEach(w => out.add(w));
+    } else if (Array.isArray(v)) v.forEach(scan);
+    else if (v && typeof v === 'object') for (const k of Object.keys(v)) { if (k !== 'headword' && k !== 'pron' && k !== 'source') scan(v[k]); }
+  };
+  for (const t of targets) if (t !== 'en') scan(data[t]);
+  return [...out].slice(0, 30);
+}
 
 module.exports.config = { maxDuration: 60 };
