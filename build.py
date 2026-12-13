@@ -4,7 +4,7 @@ Run: python3 build.py   (set SITE to the production URL)"""
 import json, os, html
 
 SITE = os.environ.get('SITE', 'https://mima-translator.vercel.app').rstrip('/')
-V = '5'
+V = '6'
 
 PAGES = {
   'en': dict(path='/', lang='en', dir='ltr', og_locale='en_US',

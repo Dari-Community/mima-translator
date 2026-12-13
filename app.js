@@ -164,6 +164,7 @@
   function setField(id, go) {
     const changed = id !== fieldId;
     fieldId = id; store.set('field', id); paintChip();
+    if (changed) { const c = $('#field-btn'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
     if (go && changed && el.src.value.trim()) run();
   }
   function showPickDesc() {
@@ -550,36 +551,66 @@ ${ic ? `<key>Icon</key><data>${ic}</data>` : ''}
 
   /* ---------- pull-cord light switch ---------- */
   (() => {
-    const cord = $('#cord'), knob = $('#cord-knob'), line = $('#cord-line'), hint = $('#cord-hint'), root = document.documentElement;
+    const cord = $('#cord'), knob = $('#cord-knob'), hint = $('#cord-hint'), root = document.documentElement;
     const base = cord.offsetHeight;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     const label = () => { hint.textContent = isDark() ? t('pull') : t('pullDark'); knob.setAttribute('aria-label', t('themeLabel')); };
     const metaTheme = () => $$('meta[name=theme-color]').forEach(m => { m.media = ''; m.content = isDark() ? '#151a26' : '#f3ece0'; });
     let ac;
     const click = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = 1800; g.gain.setValueAtTime(.06, ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + .05); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .06); } catch {} };
+    const apply = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; store.set('theme', root.dataset.theme); metaTheme(); label(); };
     function toggle() {
-      root.classList.add('flip');
-      root.dataset.theme = isDark() ? 'light' : 'dark'; store.set('theme', root.dataset.theme);
-      metaTheme(); label(); click(); if (navigator.vibrate) navigator.vibrate(12);
-      setTimeout(() => root.classList.remove('flip'), 500);
+      click(); if (navigator.vibrate) navigator.vibrate(12);
+      const r = knob.getBoundingClientRect(), x = r.left + r.width / 2, y = r.bottom - 10;
+      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      if (reduce) return apply();
+      if (document.startViewTransition) {
+        const vt = document.startViewTransition(apply);
+        vt.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] }, { duration: 750, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+        return;
+      }
+      // fallback: a disc in the new colour grows from the tassel, then the theme switches under it
+      const fx = document.createElement('div'); fx.className = 'reveal-fx';
+      fx.style.background = isDark() ? '#f3ece0' : '#151a26';
+      fx.style.clipPath = `circle(0px at ${x}px ${y}px)`; document.body.appendChild(fx);
+      const a1 = fx.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+      a1.onfinish = () => { apply(); fx.animate({ opacity: [1, 0] }, { duration: 350, fill: 'forwards' }).onfinish = () => fx.remove(); };
     }
-    let y0 = null, pulled = 0;
-    knob.addEventListener('pointerdown', e => { y0 = e.clientY; pulled = 0; knob.setPointerCapture(e.pointerId); cord.classList.remove('swing'); });
-    knob.addEventListener('pointermove', e => { if (y0 === null) return; pulled = Math.max(0, Math.min(70, e.clientY - y0)); cord.style.height = base + pulled + 'px'; });
-    const release = () => {
-      if (y0 === null) return; y0 = null;
-      cord.style.transition = 'height .35s cubic-bezier(.3,1.7,.5,1)'; cord.style.height = base + 'px';
-      setTimeout(() => { cord.style.transition = ''; }, 380);
-      const did = pulled > 18; if (did) toggle();
-      void cord.offsetWidth; cord.classList.add('swing');
-      pulled = did ? -1 : 0;
+    const swing = () => { cord.classList.remove('swing', 'idle'); void cord.offsetWidth; cord.classList.add('swing'); setTimeout(() => { cord.classList.remove('swing'); cord.classList.add('idle'); }, 1250); };
+    let y0 = null, x0 = 0, pulled = 0, moved = false, pid = null;
+    knob.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+    knob.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+    knob.addEventListener('pointerdown', e => {
+      e.preventDefault(); y0 = e.clientY; x0 = e.clientX; pulled = 0; moved = false; pid = e.pointerId;
+      try { knob.setPointerCapture(e.pointerId); } catch {}
+      cord.classList.remove('swing', 'idle'); cord.style.transition = '';
+    });
+    addEventListener('pointermove', e => {
+      if (y0 === null || e.pointerId !== pid) return;
+      const dy = e.clientY - y0; if (Math.abs(dy) > 4 || Math.abs(e.clientX - x0) > 4) moved = true;
+      pulled = Math.max(0, Math.min(90, dy)); cord.style.height = base + pulled + 'px';
+    }, { passive: true });
+    const release = e => {
+      if (y0 === null || (e && e.pointerId !== pid)) return; y0 = null;
+      cord.style.transition = 'height .4s cubic-bezier(.3,1.7,.5,1)'; cord.style.height = base + 'px';
+      setTimeout(() => { cord.style.transition = ''; cord.style.height = ''; }, 420);
+      if (pulled > 14 || !moved) toggle();
+      swing();
     };
-    knob.addEventListener('pointerup', release); knob.addEventListener('pointercancel', release);
-    // keyboard / plain tap still works
-    knob.addEventListener('click', () => { if (pulled === -1) { pulled = 0; return; } toggle(); cord.classList.remove('swing'); void cord.offsetWidth; cord.classList.add('swing'); });
+    addEventListener('pointerup', release); addEventListener('pointercancel', release);
+    knob.addEventListener('click', e => { if (e.detail === 0) { toggle(); swing(); } }); // keyboard
+    knob.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); toggle(); swing(); } });
     label(); if (root.dataset.theme) metaTheme();
-    if (!store.get('cordSeen', false)) { setTimeout(() => { cord.classList.add('hint', 'swing'); }, 1500); setTimeout(() => cord.classList.remove('hint'), 6000); store.set('cordSeen', true); }
+    cord.classList.add('idle');
+    if (!store.get('cordSeen', false)) { setTimeout(() => { cord.classList.add('hint'); swing(); }, 1500); setTimeout(() => cord.classList.remove('hint'), 6500); store.set('cordSeen', true); }
   })();
+
+  /* ---------- scroll reveal ---------- */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    $$('.about > *, .faq details, .faq h2, .foot > *').forEach((n, k) => { n.classList.add('sr'); n.style.transitionDelay = (k % 5) * 60 + 'ms'; io.observe(n); });
+  }
 
   /* ---------- start ---------- */
   const q = new URLSearchParams(location.search).get('q');
