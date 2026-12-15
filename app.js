@@ -28,7 +28,7 @@
       busy: 'The translator is busy right now. Try again in a moment.', tooLong: 'That is too long. Keep it under 12,000 characters.',
       pull: 'Pull for light', pullDark: 'Pull for dark', themeLabel: 'Switch dark or light mode',
       youAre: 'You are translating as', choose: 'Choose your field', changeField: 'Change field',
-      dcProject: 'MiMa Translator is a Dari Community project.',
+      dcProject: 'MiMa Translator is a Laal Community project.',
       install: 'Download', installTitle: 'Add MiMa to your home screen', installOffline: 'Once added, MiMa opens like an app, even without internet.', installed: 'MiMa is installed',
       bannerText: 'Add MiMa Translator to your home screen.', bannerBtn: 'Add', later: 'Later', shareHere: 'Share button',
       profileBtn: 'Download home screen profile', profileHint: 'Another way (no Share menu): download a small profile, then open Settings, tap “Profile Downloaded” and Install. The icon is added to your home screen. It only adds a shortcut and changes no settings.',
@@ -54,7 +54,7 @@
       busy: 'مترجم فعلاً مصروف است. لحظه‌ای بعد دوباره امتحان کنید.', tooLong: 'متن خیلی طولانی است. کمتر از ۱۲٬۰۰۰ حرف باشد.',
       pull: 'بکشید: روشن', pullDark: 'بکشید: تاریک', themeLabel: 'تغییر حالت تاریک و روشن',
       youAre: 'شما ترجمه می‌کنید به عنوان', choose: 'رشتهٔ خود را انتخاب کنید', changeField: 'تغییر رشته',
-      dcProject: 'مترجم میما یک پروژهٔ دري کمیونټي است.',
+      dcProject: 'مترجم میما یک پروژهٔ لعل کمیونټي است.',
       install: 'دانلود', installTitle: 'میما را به صفحهٔ اصلی اضافه کنید', installOffline: 'بعد از اضافه کردن، میما مثل یک اپ باز می‌شود، حتی بدون انترنت.', installed: 'میما نصب شد',
       bannerText: 'مترجم میما را به صفحهٔ اصلی موبایل خود اضافه کنید.', bannerBtn: 'اضافه کن', later: 'بعداً', shareHere: 'دکمهٔ اشتراک‌گذاری',
       profileBtn: 'دانلود پروفایل صفحهٔ اصلی', profileHint: 'راه دوم (بدون منوی اشتراک‌گذاری): یک پروفایل کوچک دانلود کنید، بعد در Settings روی «Profile Downloaded» بزنید و Install کنید. آیکن خودش به صفحهٔ اصلی اضافه می‌شود. این پروفایل فقط یک میان‌بر می‌سازد و هیچ تنظیمی را تغییر نمی‌دهد.',
@@ -80,7 +80,7 @@
       busy: 'ژباړونکی اوس بوخت دی. یوه شېبه وروسته بیا هڅه وکړئ.', tooLong: 'متن ډېر اوږد دی. له ۱۲٬۰۰۰ تورو کم یې کړئ.',
       pull: 'کش یې کړئ: رڼا', pullDark: 'کش یې کړئ: تیاره', themeLabel: 'د تیاره او رڼا حالت بدلول',
       youAre: 'تاسو ژباړه کوئ د دې مسلک له مخې', choose: 'خپل مسلک وټاکئ', changeField: 'مسلک بدلول',
-      dcProject: 'میما ژباړونکی د دري کمیونټي یوه پروژه ده.',
+      dcProject: 'میما ژباړونکی د لعل کمیونټي یوه پروژه ده.',
       install: 'ډاونلوډ', installTitle: 'میما خپلې کور پاڼې ته ورزیات کړئ', installOffline: 'له ورزیاتولو وروسته، میما د اپ په څېر پرانیستل کېږي، حتی پرته له انټرنېټه.', installed: 'میما نصب شو',
       bannerText: 'میما ژباړونکی د خپل موبایل کور پاڼې ته ورزیات کړئ.', bannerBtn: 'ورزیات یې کړه', later: 'وروسته', shareHere: 'د Share تڼۍ',
       profileBtn: 'د کور پاڼې پروفایل ډاونلوډ', profileHint: 'دویمه لاره (پرته له Share مینو): یو کوچنی پروفایل ډاونلوډ کړئ، بیا په Settings کې «Profile Downloaded» کېکاږئ او Install یې کړئ. آیکن پخپله کور پاڼې ته ورزیاتېږي. دا پروفایل یوازې یو شارټ‌کټ جوړوي او هیڅ تنظیم نه بدلوي.',
@@ -398,7 +398,7 @@
     y += 20; c.fillStyle = C.rule; c.fillRect(P, y, IW, 1.5); y += 40;
     c.direction = 'ltr'; c.textAlign = 'left'; c.font = `500 22px ${mono}`; c.fillStyle = C.ink3;
     c.fillText(location.host || 'mima-translator.vercel.app', P, y);
-    c.textAlign = 'right'; c.font = '600 22px Poppins, sans-serif'; c.fillStyle = C.ink; c.fillText('Dari Community', W - P, y);
+    c.textAlign = 'right'; c.font = '600 22px Poppins, sans-serif'; c.fillStyle = C.ink; c.fillText('Laal Community', W - P, y);
     const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
     if (!blob) return;
     const name = 'mima-translation-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.png';
@@ -536,9 +536,9 @@ ${ic ? `<key>Icon</key><data>${ic}</data>` : ''}
 <key>URL</key><string>${x(url)}</string>
 </dict></array>
 <key>PayloadDescription</key><string>Adds the MiMa Translator icon to your Home Screen. It only adds a shortcut; it changes no settings.</string>
-<key>PayloadDisplayName</key><string>MiMa Translator — Dari Community</string>
+<key>PayloadDisplayName</key><string>MiMa Translator — Laal Community</string>
 <key>PayloadIdentifier</key><string>org.daricommunity.mima</string>
-<key>PayloadOrganization</key><string>Dari Community</string>
+<key>PayloadOrganization</key><string>Laal Community</string>
 <key>PayloadRemovalDisallowed</key><false/>
 <key>PayloadType</key><string>Configuration</string>
 <key>PayloadUUID</key><string>${uuid()}</string>

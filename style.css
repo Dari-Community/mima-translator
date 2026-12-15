@@ -1,4 +1,4 @@
-/* MiMa Translator · Dari Community
+/* MiMa Translator · Laal Community
    Type: Poppins (Latin), Bahij Titr (Dari & Pashto).
    Palette: midnight ink, Herat-tile gold, pomegranate and turquoise on warm paper. */
 
@@ -264,7 +264,7 @@ h2 { font-size: 1.25rem; font-weight: 700; margin: 0 0 12px; letter-spacing: -.0
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin: 0 0 14px; color: var(--ink-2); }
 
-/* ---------- footer: Dari Community ---------- */
+/* ---------- footer: Laal Community ---------- */
 .foot { max-width: 980px; margin: 30px auto 0; padding: 30px 18px calc(36px + env(safe-area-inset-bottom, 0px)); border-top: 1.5px solid var(--line); display: grid; justify-items: center; gap: 10px; text-align: center; }
 .foot-dc { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; direction: ltr; }
 .foot-dc img { border-radius: 50%; }

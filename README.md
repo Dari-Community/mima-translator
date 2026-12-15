@@ -8,7 +8,7 @@ English, Dari and Pashto translation that speaks the language of your profession
 - Read aloud in all three languages with Gemini's natural voices.
 - Installable, opens offline. Offline translation is planned.
 
-Made by [Dari Community](https://daricommunity.vercel.app).
+Made by [Laal Community](https://github.com/Laal-Community).
 
 ## Run
 

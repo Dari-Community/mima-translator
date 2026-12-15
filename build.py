@@ -85,8 +85,8 @@ for key, p in PAGES.items():
        "inLanguage": ["en", "fa-AF", "ps-AF"], "isAccessibleForFree": True,
        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
        "image": SITE + "/og.png",
-       "publisher": {"@type": "Organization", "name": "Dari Community", "url": "https://daricommunity.vercel.app",
-                     "logo": SITE + "/assets/dari-community.png"}},
+       "publisher": {"@type": "Organization", "name": "Laal Community", "url": "https://github.com/Laal-Community",
+                     "logo": SITE + "/assets/laal-community.png"}},
       {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": p['lang'],
        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p['faq']]}
     ]
