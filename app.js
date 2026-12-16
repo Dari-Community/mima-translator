@@ -13,7 +13,7 @@
   /* ---------- interface text ---------- */
   const T = {
     en: {
-      langName: { en: 'English', fa: 'Dari', ps: 'Pashto' },
+      langName: { en: 'English', fa: 'Persian', ps: 'Pashto' },
       pickTitle: 'What do you do?',
       pickLead: 'MiMa keeps the words your field really uses. You can change this any time.', start: 'Continue',
       field: 'Field', change: 'Change',
@@ -39,7 +39,7 @@
       chars: '{n} characters', by: 'by'
     },
     fa: {
-      langName: { en: 'انگلیسی', fa: 'دری', ps: 'پشتو' },
+      langName: { en: 'انگلیسی', fa: 'فارسی', ps: 'پشتو' },
       pickTitle: 'شما در کدام رشته کار می‌کنید؟',
       pickLead: 'میما کلمه‌هایی را که اهل رشتهٔ شما به کار می‌برند نگه می‌دارد. هر وقت خواستید تغییرش دهید.', start: 'ادامه',
       field: 'رشته', change: 'تغییر',
@@ -65,7 +65,7 @@
       chars: '{n} حرف', by: 'از'
     },
     ps: {
-      langName: { en: 'انګلیسي', fa: 'دري', ps: 'پښتو' },
+      langName: { en: 'انګلیسي', fa: 'فارسي', ps: 'پښتو' },
       pickTitle: 'تاسو په کوم مسلک کې کار کوئ؟',
       pickLead: 'میما هغه کلمې ساتي چې ستاسو د مسلک خلک یې کاروي. هر وخت یې بدلولی شئ.', start: 'دوام',
       field: 'مسلک', change: 'بدلول',
